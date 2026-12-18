@@ -86,6 +86,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
@@ -1169,9 +1170,9 @@ public void test_setTextContainingScript_applicationLayerProgressListenerMustSee
 	assertTrue(waitForPassCondition(() -> title.get().contains("ProgressListener: Found 1 h1 tag(s)")));
 }
 
-@Test
+@RepeatedTest(50)
 public void test_setUrl_local() {
-	assumeFalse(SwtTestUtil.isCocoa, "Test fails on Mac, see https://github.com/eclipse-platform/eclipse.platform.swt/issues/722");
+	//assumeFalse(SwtTestUtil.isCocoa, "Test fails on Mac, see https://github.com/eclipse-platform/eclipse.platform.swt/issues/722");
 	String expectedTitle = "Website Title";
 	Runnable browserSetFunc = () -> {
 		String url = getValidFileUrl();
@@ -1202,9 +1203,9 @@ public void test_setUrl_invalid_url_local() {
 	validateTitleChanged(expectedTitle, browserSetFunc);
 }
 
-@Test
+@RepeatedTest(50)
 public void test_setUrl_remote() throws IOException {
-	assumeFalse(SwtTestUtil.isCocoa, "Test fails on Mac, see https://github.com/eclipse-platform/eclipse.platform.swt/issues/722");
+	//assumeFalse(SwtTestUtil.isCocoa, "Test fails on Mac, see https://github.com/eclipse-platform/eclipse.platform.swt/issues/722");
 
 	try (var server = new EchoHttpServer()) {
 
